@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+.bird-photo-cache/
+dist/
+.DS_Store

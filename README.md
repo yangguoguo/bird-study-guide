@@ -46,4 +46,22 @@ python3 scripts/build_guide.py /absolute/project/guide.json --output-dir /absolu
 
 默认下载并内嵌照片；--online-photos 生成更小的联网照片版。没有运行脚本的环境不能直接完成打包。
 
+## 常见后续操作
+
+补一份中国观鸟记录中心导出的鸟单（xlsx／csv），把 eBird 近期记录里没有的物种作为“观鸟记录中心补充”并入：
+
+```bash
+python3 scripts/import_birdreport.py guide.json 鸟种清单导出.xlsx --seen-codes inputs/seen-snapshot.json
+python3 scripts/fetch_photos.py guide.json
+```
+
+嫌文件太大、要发给手机时，用降采样后的照片另出一版轻量图（数据和交互不变，预习标记互通）：
+
+```bash
+python3 scripts/shrink_photos.py guide.json --out-cache light-cache
+python3 scripts/build_guide.py guide.json --output-dir dist-light --cache-dir light-cache --suffix 轻量版
+```
+
+照片按 URL 哈希缓存在 guide.json 同级的 `.bird-photo-cache/`，重建不再联网；本机若把域名解析到代理 fake-IP 导致下载失败，设置 `HTTPS_PROXY=http://127.0.0.1:<port>` 后重跑即可。要重新打包成本目录结构的 zip，运行 `scripts/package.sh`。
+
 本仓库仅包含通用说明、页面模板与构建脚本，不含任何账号凭据或个人已见名单。图片不随 Skill 分发，使用者生成图鉴时按每张图片许可使用；默认用于个人非商业学习。分类、已见和截图日期存在不确定性时会明确标注，不承诺必见。

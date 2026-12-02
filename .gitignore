@@ -3,5 +3,7 @@ __pycache__/
 .env
 .env.*
 .bird-photo-cache/
+light-cache/
 dist/
+dist-light/
 .DS_Store

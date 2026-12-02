@@ -1,0 +1,4 @@
+interface:
+  display_name: "观鸟预习图鉴"
+  short_description: "合并近期鸟讯与已见清单，制作可离线浏览的鸟种预习图鉴"
+  default_prompt: "使用 $bird-study-guide，按我的目的地和记录制作带照片、我的新种筛选及预习标记的离线鸟种图鉴。"
